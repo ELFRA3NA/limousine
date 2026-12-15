@@ -41,6 +41,7 @@
 <meta name="apple-mobile-web-app-title" content="الفراعنة">
 <link rel="apple-touch-icon" href="https://elfra3na.github.io/limousine/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://elfra3na.github.io/limousine/apple-touch-icon.png">
+<script src="https://elfra3na.github.io/limousine/firebase-config.js"></script>
 <style id="pwaInstallCSS">
 #pwaBar{position:relative;z-index:60;background:linear-gradient(90deg,#000,#1a1508 50%,#000);border-bottom:1px solid #d4af37;color:#f3e3a6;font-family:Cairo,Tajawal,sans-serif}
 #pwaBar[hidden]{display:none}
@@ -51,6 +52,14 @@
 #pwaClose{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);background:none;border:0;color:#d4af37;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
 #pwaHeaderBtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f0d77a,#d4af37 55%,#a8821a);color:#000;border:0;border-radius:999px;padding:8px 12px;font:800 14px Cairo,Tajawal,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(212,175,55,.45);white-space:nowrap}
 #pwaHeaderBtn[hidden]{display:none}
+#reviewsList:empty{display:none}
+.rv-grid{display:grid;gap:20px;margin-top:3.5rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.rv-card{background:var(--surface-color);border:1px solid var(--border-color);border-radius:var(--radius-card,16px);padding:20px;display:flex;flex-direction:column;gap:12px}
+.rv-stars{color:#d4af37;font-size:16px;display:flex;gap:3px}
+.rv-stars .off{color:var(--border-color,#555);opacity:.5}
+.rv-msg{margin:0;line-height:1.9;flex:1;white-space:pre-line;word-break:break-word}
+.rv-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--text-muted)}
+.rv-foot strong{color:var(--text-color);font-size:15px}
 #pwaModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
 #pwaModal.open{display:flex}
 #pwaModal .pwa-card{background:#0b0b0b;color:#f5f5f5;border:1px solid #d4af37;border-radius:18px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font-family:Cairo,Tajawal,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -844,9 +853,9 @@
                     <span>
                         <span class="block text-sm font-semibold text-[var(--text-muted)]" data-lang-block="ar">البريد الإلكتروني</span>
                         <span class="block text-sm font-semibold text-[var(--text-muted)]" data-lang-block="en" hidden>Email</span>
-                                                <a href="mailto:ELFRA3NA11@gmail.com" class="block font-bold transition-colors hover:text-[var(--primary-color)]">
-                            <span dir="ltr" data-lang-block="ar">ELFRA3NA11@gmail.com</span>
-                            <span dir="ltr" data-lang-block="en" hidden>ELFRA3NA11@gmail.com</span>
+                                                <a href="mailto:ELFRA3NA111@gmail.com" class="block font-bold transition-colors hover:text-[var(--primary-color)]">
+                            <span dir="ltr" data-lang-block="ar">ELFRA3NA111@gmail.com</span>
+                            <span dir="ltr" data-lang-block="en" hidden>ELFRA3NA111@gmail.com</span>
                         </a>
                                             </span>
                 </li>
@@ -885,7 +894,8 @@
             <h2 id="testimonialsTitle" class="section-title"><span data-lang-block="ar">تجارب حقيقية <span class="highlight">من عملائنا.</span></span><span data-lang-block="en" hidden>Real experiences <span class="highlight">from our clients.</span></span></h2>
             <p class="mt-5 text-lg text-[var(--text-muted)]"><span data-lang-block="ar">كل رأي منشور هنا كتبه عميل تعامل معنا فعلًا. شاركنا تجربتك وسننشرها على الموقع بعد مراجعتها.</span><span data-lang-block="en" hidden>Every review published here was written by a client who actually rode with us. Share your experience and we will publish it on the site once reviewed.</span></p>
         </div>
-                <div class="mt-14 rounded-[var(--radius-card)] border-2 border-dashed border-[var(--border-color)] bg-[var(--surface-color)] p-10 text-center" data-reveal>
+                <div id="reviewsList" class="rv-grid"></div>
+                <div id="reviewsEmpty" class="mt-14 rounded-[var(--radius-card)] border-2 border-dashed border-[var(--border-color)] bg-[var(--surface-color)] p-10 text-center" data-reveal>
             <i class="fa-solid fa-comments text-3xl text-[var(--primary-color)]" aria-hidden="true"></i>
             <p class="mt-4 text-lg font-bold"><span data-lang-block="ar">لا توجد آراء منشورة حتى الآن.</span><span data-lang-block="en" hidden>There are no published reviews yet.</span></p>
             <p class="mt-2 text-[var(--text-muted)]"><span data-lang-block="ar">كن أول عميل يشارك تجربته معنا من خلال النموذج بالأسفل.</span><span data-lang-block="en" hidden>Be the first client to share their experience using the form below.</span></p>
@@ -1038,7 +1048,7 @@
                     <a href="tel:+201501466616" data-phone-link="secondary" class="footer-link inline-flex min-h-[32px] items-center"><span dir="ltr" data-phone-display="secondary">01501466616</span></a>
                 </li>
                 <li><a href="https://wa.me/201118966616" target="_blank" rel="noopener" data-wa-link class="footer-link inline-flex min-h-[32px] items-center gap-2"><i class="fa-brands fa-whatsapp text-[var(--primary-color)]" aria-hidden="true"></i> <span data-lang-block="ar">واتساب</span><span data-lang-block="en" hidden>WhatsApp</span></a></li>
-                <li><a href="mailto:ELFRA3NA11@gmail.com" class="footer-link inline-flex min-h-[32px] items-center gap-2"><i class="fa-solid fa-envelope text-[var(--primary-color)]" aria-hidden="true"></i> ELFRA3NA11@gmail.com</a></li>
+                <li><a href="mailto:ELFRA3NA111@gmail.com" class="footer-link inline-flex min-h-[32px] items-center gap-2"><i class="fa-solid fa-envelope text-[var(--primary-color)]" aria-hidden="true"></i> ELFRA3NA111@gmail.com</a></li>
                 <li class="inline-flex min-h-[32px] items-center gap-2 text-(--on-dark)/75"><i class="fa-solid fa-location-dot text-[var(--primary-color)]" aria-hidden="true"></i> <span data-lang-block="ar">الإسكندرية، مصر</span><span data-lang-block="en" hidden>Alexandria, Egypt</span></li>
                 <li class="inline-flex min-h-[32px] items-center gap-2 text-(--on-dark)/75"><i class="fa-solid fa-clock text-[var(--primary-color)]" aria-hidden="true"></i> <span data-lang-block="ar">متاحون 24 ساعة / 7 أيام</span><span data-lang-block="en" hidden>Available 24/7</span></li>
             </ul>
@@ -1242,6 +1252,67 @@ document.addEventListener("submit",onSubmit,true);
   };
   btn.addEventListener('click',doInstall);
   hb.addEventListener('click',doInstall);
+})();
+</script>
+<script id="reviewsFirebaseJS">
+(function(){
+  var form=document.getElementById('reviewForm'); if(!form) return;
+  var list=document.getElementById('reviewsList'), empty=document.getElementById('reviewsEmpty'),
+      status=document.getElementById('reviewStatus'), db=null, ready=false;
+  var cfg=window.FIREBASE_CONFIG;
+  var configured=cfg&&cfg.apiKey&&cfg.apiKey.indexOf('PASTE')!==0;
+
+  function say(msg,ok){status.textContent=msg;status.style.color=ok?'#16a34a':'#dc2626';}
+  function stars(n){
+    var w=document.createElement('div');w.className='rv-stars';w.setAttribute('aria-label',n+' / 5');
+    for(var i=1;i<=5;i++){var s=document.createElement('i');s.className='fa-solid fa-star'+(i<=n?'':' off');s.setAttribute('aria-hidden','true');w.appendChild(s);}
+    return w;
+  }
+  function render(docs){
+    list.textContent='';
+    docs.forEach(function(d){
+      var r=d.data(),card=document.createElement('article');card.className='rv-card';
+      card.appendChild(stars(Number(r.rating)||5));
+      var p=document.createElement('p');p.className='rv-msg';p.setAttribute('dir','auto');p.textContent=r.message||'';card.appendChild(p);
+      var f=document.createElement('div');f.className='rv-foot';
+      var nm=document.createElement('strong');nm.setAttribute('dir','auto');nm.textContent=r.name||'';f.appendChild(nm);
+      var dt=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate():new Date();
+      var sp=document.createElement('span');sp.textContent=dt.toLocaleDateString('ar-EG');f.appendChild(sp);
+      card.appendChild(f);list.appendChild(card);
+    });
+    if(empty) empty.hidden=docs.length>0;
+  }
+  function load(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){say('تعذر تحميل خدمة الآراء. تأكد من الاتصال بالإنترنت.',false);};document.head.appendChild(s);}
+
+  if(configured){
+    var V='https://www.gstatic.com/firebasejs/10.12.2/';
+    load(V+'firebase-app-compat.js',function(){load(V+'firebase-firestore-compat.js',function(){
+      try{
+        firebase.initializeApp(cfg);db=firebase.firestore();ready=true;
+        db.collection('reviews').where('approved','==',true).limit(100).onSnapshot(function(snap){var docs=snap.docs.slice().sort(function(a,b){var x=a.data().createdAt,y=b.data().createdAt;return (y&&y.toMillis?y.toMillis():Date.now())-(x&&x.toMillis?x.toMillis():Date.now());});render(docs);},function(e){console.warn('reviews:',e);});
+      }catch(e){console.warn(e);}
+    });});
+  }
+
+  document.addEventListener('submit',function(e){
+    if(e.target!==form) return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    if(!ready){say(configured?'جاري تجهيز الخدمة، حاول بعد ثواني.':'خدمة الآراء لسه متفعلتش.',false);return;}
+    try{var last=+localStorage.getItem('rvLast')||0;if(Date.now()-last<30000){say('استنى شوية قبل ما تبعت رأي تاني.',false);return;}}catch(x){}
+    var name=form.elements.name.value.trim().slice(0,60),
+        msg=form.elements.message.value.trim().slice(0,1000),
+        rating=parseInt((form.querySelector('input[name="rating"]:checked')||{}).value,10)||5;
+    var btn=form.querySelector('button[type="submit"]');btn.disabled=true;say('جاري الإرسال...',true);
+    db.collection('reviews').add({name:name,rating:rating,message:msg,approved:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+      .then(function(){
+        say('شكرًا لك! وصل رأيك وهيظهر على الموقع بعد مراجعته.',true);
+        form.elements.name.value='';form.elements.message.value='';
+        try{localStorage.setItem('rvLast',String(Date.now()));}catch(x){}
+      })
+      .catch(function(err){console.warn(err);say('حصلت مشكلة في الإرسال، حاول تاني.',false);})
+      .then(function(){btn.disabled=false;});
+  },true);
 })();
 </script>
 </body>

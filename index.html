@@ -60,6 +60,22 @@
 .rv-msg{margin:0;line-height:1.9;flex:1;white-space:pre-line;word-break:break-word}
 .rv-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--text-muted)}
 .rv-foot strong{color:var(--text-color);font-size:15px}
+.fleet-panel[hidden],.acc-body[hidden]{display:none!important}
+section[id]{scroll-margin-top:100px}
+.fleet-picks{display:grid;gap:16px;margin-top:2rem;grid-template-columns:1fr}
+@media(min-width:768px){.fleet-picks{grid-template-columns:repeat(3,1fr)}}
+.fleet-pick{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:24px 16px;cursor:pointer;background:var(--surface-color);color:var(--text-color);border:1.5px solid var(--border-color);border-radius:var(--radius-card,16px);font-family:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+.fleet-pick:hover,.fleet-pick.active{border-color:#d4af37;box-shadow:0 6px 22px rgba(212,175,55,.25);transform:translateY(-2px)}
+.fleet-pick .fp-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#000;background:linear-gradient(135deg,#f0d77a,#d4af37 55%,#a8821a)}
+.fleet-pick .fp-title{font-size:20px;font-weight:800}
+.fleet-pick .fp-sub{font-size:13px;color:var(--text-muted);display:inline-flex;gap:6px;align-items:center}
+.fleet-pick .fp-sub i{transition:transform .3s;color:#d4af37}
+.fleet-pick.active .fp-sub i{transform:rotate(180deg)}
+.acc-sec:not(.acc-open){padding-top:1.5rem!important;padding-bottom:1.5rem!important}
+.acc-head{position:relative;cursor:pointer;padding-inline-end:52px;-webkit-tap-highlight-color:transparent}
+.acc-head:not(.is-open) p:not(.eyebrow){display:none}
+.acc-arrow{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1.5px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform .3s,background .3s,color .3s}
+.acc-head.is-open .acc-arrow{transform:translateY(-50%) rotate(180deg);background:#d4af37;color:#000}
 #pwaModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
 #pwaModal.open{display:flex}
 #pwaModal .pwa-card{background:#0b0b0b;color:#f5f5f5;border:1px solid #d4af37;border-radius:18px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font-family:Cairo,Tajawal,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -340,7 +356,20 @@
                 <span class="marquee-item"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-lang-block="ar">خدمة 24/7</span><span data-lang-block="en" hidden>24/7 Service</span></span>
                     </div>
 </section>        <!-- Explain: Fleet section showcasing cars with multilingual descriptions. -->
-<section id="fleet" class="fleet-band section-pad" aria-labelledby="fleetTitle">
+<section id="fleetHub" class="section-pad" aria-labelledby="fleetHubTitle">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="max-w-2xl" data-reveal>
+            <p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">الأسطول</span><span data-lang-block="en" hidden>Our Fleet</span></p>
+            <h2 id="fleetHubTitle" class="section-title"><span data-lang-block="ar">اختر <span class="highlight">أسطولك.</span></span><span data-lang-block="en" hidden>Choose <span class="highlight">your fleet.</span></span></h2>
+        </div>
+        <div class="fleet-picks">
+            <button type="button" class="fleet-pick" data-fleet="fleet" aria-expanded="false"><span class="fp-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></span><span class="fp-title"><span data-lang-block="ar">أسطول الليموزين</span><span data-lang-block="en" hidden>Limousine Fleet</span></span><span class="fp-sub"><span data-lang-block="ar">اضغط لعرض السيارات</span><span data-lang-block="en" hidden>Tap to view cars</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+            <button type="button" class="fleet-pick" data-fleet="rental" aria-expanded="false"><span class="fp-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><span class="fp-title"><span data-lang-block="ar">أسطول سيارات الإيجار</span><span data-lang-block="en" hidden>Rental Cars Fleet</span></span><span class="fp-sub"><span data-lang-block="ar">اضغط لعرض السيارات</span><span data-lang-block="en" hidden>Tap to view cars</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+            <button type="button" class="fleet-pick" data-fleet="wedding" aria-expanded="false"><span class="fp-icon"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></span><span class="fp-title"><span data-lang-block="ar">أسطول سيارات الزفاف</span><span data-lang-block="en" hidden>Wedding Cars Fleet</span></span><span class="fp-sub"><span data-lang-block="ar">اضغط لعرض السيارات</span><span data-lang-block="en" hidden>Tap to view cars</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+        </div>
+    </div>
+</section>
+<section id="fleet" hidden class="fleet-panel fleet-band section-pad" aria-labelledby="fleetTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div class="max-w-2xl">
@@ -500,7 +529,7 @@
                     </div>
             </div>
 </section>        <!-- Explain: Section for displaying available rental cars with details and booking options. -->
-<section id="rental" class="section-pad" aria-labelledby="rentalTitle">
+<section id="rental" hidden class="fleet-panel section-pad" aria-labelledby="rentalTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div class="max-w-2xl">
@@ -546,7 +575,7 @@
         <p class="mt-4 text-sm text-[var(--text-muted)]" data-reveal><span data-lang-block="ar">الأسعار لليوم الواحد وتختلف حسب مدة الإيجار والموسم. تواصل معنا لمعرفة السعر النهائي.</span><span data-lang-block="en" hidden>Prices are per day and vary with the rental period and season. Contact us for the final price.</span></p>
     </div>
 </section>        <!-- Explain: Section displaying available wedding cars with booking options. -->
-<section id="wedding" class="section-pad bg-[var(--cream-deep)]" aria-labelledby="weddingTitle">
+<section id="wedding" hidden class="fleet-panel section-pad bg-[var(--cream-deep)]" aria-labelledby="weddingTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div class="max-w-2xl">
@@ -586,15 +615,15 @@
         </div>
     </div>
 </section>        <!-- Explain: Services section detailing offerings in multiple languages. -->
-<section id="services" class="section-pad bg-[var(--cream-deep)]" aria-labelledby="servicesTitle">
+<section id="services" class="acc-sec section-pad bg-[var(--cream-deep)]" aria-labelledby="servicesTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+        <div class="acc-head flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal data-acc-head role="button" tabindex="0" aria-expanded="false">
             <div class="max-w-2xl">
                 <p class="eyebrow"><i class="fa-solid fa-bell-concierge" aria-hidden="true"></i> <span data-lang-block="ar">خدماتنا</span><span data-lang-block="en" hidden>Our Services</span></p>
                 <h2 id="servicesTitle" class="section-title"><span data-lang-block="ar">كل ما تحتاجه <span class="highlight">لرحلة مريحة.</span></span><span data-lang-block="en" hidden>Everything you need <span class="highlight">for a comfortable ride.</span></span></h2>
             </div>
             <p class="max-w-md text-lg text-[var(--text-muted)]"><span data-lang-block="ar">خدمات نقل متكاملة تغطّي القاهرة والإسكندرية وكل المحافظات، على مدار الساعة وطوال أيام الأسبوع.</span><span data-lang-block="en" hidden>Complete transportation services covering Cairo, Alexandria and every governorate, 24 hours a day, all week long.</span></p>
-        </div>
+        <span class="acc-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></div><div class="acc-body" hidden>
         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         <article class="service-card flex h-full flex-col" data-reveal>
                 <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-plane-arrival"></i></span>
@@ -637,15 +666,15 @@
                 <a href="#booking" class="btn btn-sun btn-lg"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-lang-block="ar">احجز سيارة الزفاف</span><span data-lang-block="en" hidden>Book the Wedding Car</span></a>
             </div>
         </div>
-    </div>
+    </div></div>
 </section>        <!-- Explain: Booking form section with fields for user requests and WhatsApp submission button. -->
-<section id="booking" class="section-pad" aria-labelledby="bookingTitle">
+<section id="booking" class="acc-sec section-pad" aria-labelledby="bookingTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="max-w-2xl" data-reveal>
+        <div class="acc-head max-w-2xl" data-reveal data-acc-head role="button" tabindex="0" aria-expanded="false">
             <p class="eyebrow"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-lang-block="ar">احجز الآن</span><span data-lang-block="en" hidden>Book Now</span></p>
             <h2 id="bookingTitle" class="section-title"><span data-lang-block="ar">احجز رحلتك <span class="highlight">خلال دقيقة.</span></span><span data-lang-block="en" hidden>Book your ride <span class="highlight">in a minute.</span></span></h2>
             <p class="mt-5 text-lg text-[var(--text-muted)]"><span data-lang-block="ar">املأ بياناتك وسيتواصل معك فريقنا لتأكيد الموعد وتفاصيل السيارة والسعر.</span><span data-lang-block="en" hidden>Fill in your details and our team will contact you to confirm the time, the car and the price.</span></p>
-        </div>
+        <span class="acc-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></div><div class="acc-body" hidden>
         <div class="mt-12 grid gap-8 lg:grid-cols-5">
             <form id="bookingForm" class="form-card grid gap-2 lg:col-span-3" data-reveal>
                 <div class="grid gap-2 sm:grid-cols-2 sm:gap-4">
@@ -740,16 +769,16 @@
                 </div>
             </aside>
         </div>
-    </div>
+    </div></div>
 </section>
 <div id="toast" class="toast-pop" role="status" aria-live="polite"></div>        <!-- Explain: Section for interactive map and WhatsApp booking confirmation. -->
-<section id="confirm" class="section-pad bg-[var(--cream-deep)]" aria-labelledby="confirmTitle">
+<section id="confirm" class="acc-sec section-pad bg-[var(--cream-deep)]" aria-labelledby="confirmTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="max-w-2xl" data-reveal>
+        <div class="acc-head max-w-2xl" data-reveal data-acc-head role="button" tabindex="0" aria-expanded="false">
             <p class="eyebrow"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> <span data-lang-block="ar">تأكيد الطلب</span><span data-lang-block="en" hidden>Order Confirmation</span></p>
             <h2 id="confirmTitle" class="section-title"><span data-lang-block="ar">حدّد مسارك <span class="highlight">وأكّد طلبك على واتساب.</span></span><span data-lang-block="en" hidden>Set your route <span class="highlight">and confirm your order on WhatsApp.</span></span></h2>
             <p class="mt-5 text-lg text-[var(--text-muted)]"><span data-lang-block="ar">اكتب نقطة الانطلاق ونقطة الوصول في الإسكندرية وكل محافظات مصر، وشاهد نطاق خدمتنا على خريطة جوجل، ثم أرسل تأكيد طلبك إلى فريقنا على واتساب في خطوة واحدة.</span><span data-lang-block="en" hidden>Type your pickup and destination in Alexandria and every governorate in Egypt, view our service area on Google Maps, then send your confirmed order to our team on WhatsApp in one step.</span></p>
-        </div>
+        <span class="acc-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></div><div class="acc-body" hidden>
         <div class="mt-12 grid gap-8 lg:grid-cols-2">
             <div class="map-card" data-reveal>
                 <div class="map-frame aspect-[4/3]">
@@ -804,15 +833,15 @@
                 <p id="waBookingStatus" class="min-h-[1.5rem] text-sm font-medium" role="status" aria-live="polite"></p>
             </form>
         </div>
-    </div>
+    </div></div>
 </section>        <!-- Explain: Contact section with multilingual contact information and calls to action. -->
-<section id="contact" class="section-pad" aria-labelledby="contactTitle">
+<section id="contact" class="acc-sec section-pad" aria-labelledby="contactTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="max-w-2xl" data-reveal>
+        <div class="acc-head max-w-2xl" data-reveal data-acc-head role="button" tabindex="0" aria-expanded="false">
             <p class="eyebrow"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> <span data-lang-block="ar">تواصل معنا</span><span data-lang-block="en" hidden>Contact Us</span></p>
             <h2 id="contactTitle" class="section-title"><span data-lang-block="ar">نحن في خدمتك <span class="highlight">على مدار الساعة.</span></span><span data-lang-block="en" hidden>We are here for you <span class="highlight">around the clock.</span></span></h2>
             <p class="mt-5 text-lg text-[var(--text-muted)]"><span data-lang-block="ar">اتصل بنا أو راسلنا على واتساب في أي وقت لحجز رحلتك أو الاستفسار عن خدماتنا. مقرنا في الإسكندرية ونخدم القاهرة والإسكندرية وكل المحافظات.</span><span data-lang-block="en" hidden>Call us or message us on WhatsApp anytime to book your ride or ask about our services. We are based in Alexandria and serve Cairo, Alexandria and every governorate.</span></p>
-        </div>
+        <span class="acc-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></div><div class="acc-body" hidden>
         <div class="mt-12">
             <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
                                 <li class="contact-item">
@@ -885,7 +914,7 @@
             <a href="tel:+201118966616" class="btn btn-fire btn-lg" data-phone-link="primary"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-lang-block="ar">اتصل الآن <span data-phone-display="primary">01118966616</span></span><span data-lang-block="en" hidden>Call now <span data-phone-display="primary">01118966616</span></span></a>
             <a href="#booking" class="btn btn-sun btn-lg"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-lang-block="ar">احجز رحلتك</span><span data-lang-block="en" hidden>Book your ride</span></a>
         </div>
-    </div>
+    </div></div>
 </section>        <!-- Explain: Section displaying customer testimonials and a form to submit new reviews. -->
 <section id="testimonials" class="section-pad bg-[var(--cream-deep)]" aria-labelledby="testimonialsTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -907,6 +936,11 @@
                 <fieldset class="fieldset">
                     <legend class="fieldset-legend"><span data-lang-block="ar">اسمك</span><span data-lang-block="en" hidden>Your name</span></legend>
                     <input name="name" type="text" class="input w-full" autocomplete="name" required>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend"><span data-lang-block="ar">رقم الهاتف (اختياري)</span><span data-lang-block="en" hidden>Phone number (optional)</span></legend>
+                    <input name="phone" type="tel" inputmode="tel" class="input w-full" autocomplete="tel" maxlength="20" dir="ltr">
+                    <p class="mt-1 text-xs text-[var(--text-muted)]"><span data-lang-block="ar">للتواصل معك فقط، ولن يظهر على الموقع.</span><span data-lang-block="en" hidden>For contact only, it will not be shown on the site.</span></p>
                 </fieldset>
                 <fieldset class="fieldset">
                     <legend class="fieldset-legend"><span data-lang-block="ar">تقييمك بالنجوم</span><span data-lang-block="en" hidden>Your star rating</span></legend>
@@ -934,11 +968,12 @@
         </div>
     </div>
 </section>        <!-- Explain: About section with company statistics, service features, and bilingual text. -->
-<section id="about" class="section-pad" aria-labelledby="aboutTitle">
+<section id="about" class="acc-sec section-pad" aria-labelledby="aboutTitle">
+<div class="mx-auto max-w-7xl px-4 sm:px-6"><div class="acc-head max-w-2xl" data-acc-head role="button" tabindex="0" aria-expanded="false"><p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">عن الشركة</span><span data-lang-block="en" hidden>About Us</span></p><h2 id="aboutTitle" class="section-title"><span data-lang-block="ar">خمسة عشر سنه من الخبرة، <span class="highlight">ورحلات لا تُنسى.</span></span><span data-lang-block="en" hidden>Fifteen years of expertise, <span class="highlight">and unforgettable rides.</span></span></h2><span class="acc-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></div></div><div class="acc-body" hidden style="margin-top:2.5rem">
     <div class="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7" data-reveal>
-            <p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">عن الشركة</span><span data-lang-block="en" hidden>About Us</span></p>
-            <h2 id="aboutTitle" class="section-title"><span data-lang-block="ar">خمسة عشر سنه من الخبرة، <span class="highlight">ورحلات لا تُنسى.</span></span><span data-lang-block="en" hidden>Fifteen years of expertise, <span class="highlight">and unforgettable rides.</span></span></h2>
+            
+            
             <p class="mt-6 max-w-2xl text-lg text-[var(--text-muted)]"><span data-lang-block="ar">شركة الفراعنة لليموزين تقدّم خدمات النقل الفاخر من أي مكان إلى أي مكان داخل الجمهوريه بمقر رئيسي في الإسكندرية. نمتلك أسطولًا من السيارات الحديثة موديلات 2026 و2027، وسائقين محترفين.</span><span data-lang-block="en" hidden>ELFRA3NA Limousine offers luxury transportation from anywhere to anywhere throughout Egypt, with its head office in Alexandria. We own a fleet of modern 2026 and 2027 cars and professional chauffeurs with 15 to 20 years of experience.</span></p>
             <p class="mt-4 max-w-2xl text-lg text-[var(--text-muted)]"><span data-lang-block="ar">من توصيل المطارات إلى الرحلات ذهابًا وعودًا وتأجير السيارات وخدمات الأفراح، نحرص على كل تفصيلة لتصل بأمان وراحة تامة.</span><span data-lang-block="en" hidden>From airport transfers to round trips, car rental and wedding services, we take care of every detail so you arrive safely and in complete comfort.</span></p>
             <ul class="mt-8 grid gap-3 sm:grid-cols-2">
@@ -1011,7 +1046,7 @@
             </li>
                     </ul>
     </div>
-</section>    </main>
+</div></section>    </main>
     <!-- Explain: Footer with company links, contact info, and social media. -->
 <footer class="site-footer">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
@@ -1303,16 +1338,78 @@ document.addEventListener("submit",onSubmit,true);
     var name=form.elements.name.value.trim().slice(0,60),
         msg=form.elements.message.value.trim().slice(0,1000),
         rating=parseInt((form.querySelector('input[name="rating"]:checked')||{}).value,10)||5;
+    var phone=(form.elements.phone?form.elements.phone.value:'').replace(/[^\d+]/g,'').slice(0,20);
+    if(phone&&phone.replace(/\D/g,'').length<7){say('رقم الهاتف غير صحيح.',false);return;}
     var btn=form.querySelector('button[type="submit"]');btn.disabled=true;say('جاري الإرسال...',true);
-    db.collection('reviews').add({name:name,rating:rating,message:msg,approved:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+    (function(){var ts=firebase.firestore.FieldValue.serverTimestamp(),ref=db.collection('reviews').doc(),batch=db.batch();batch.set(ref,{name:name,rating:rating,message:msg,approved:false,createdAt:ts});if(phone)batch.set(db.collection('review_contacts').doc(ref.id),{name:name,phone:phone,createdAt:ts});return batch.commit();})()
       .then(function(){
         say('شكرًا لك! وصل رأيك وهيظهر على الموقع بعد مراجعته.',true);
-        form.elements.name.value='';form.elements.message.value='';
+        form.elements.name.value='';form.elements.message.value='';if(form.elements.phone)form.elements.phone.value='';
         try{localStorage.setItem('rvLast',String(Date.now()));}catch(x){}
       })
       .catch(function(err){console.warn(err);say('حصلت مشكلة في الإرسال، حاول تاني.',false);})
       .then(function(){btn.disabled=false;});
   },true);
+})();
+</script>
+<script id="siteAccordionJS">
+(function(){
+  var FLEET=['fleet','rental','wedding'], ACC=['services','booking','confirm','contact','about'];
+  function $(id){return document.getElementById(id);}
+  function goTo(el){if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+  function revealFix(root){
+    setTimeout(function(){
+      root.querySelectorAll('[data-reveal]').forEach(function(el){
+        if(getComputedStyle(el).opacity==='0'){el.style.opacity='1';el.style.transform='none';}
+      });
+    },700);
+  }
+  function syncCards(){
+    document.querySelectorAll('.fleet-pick').forEach(function(b){
+      var p=$(b.getAttribute('data-fleet')),on=!!p&&!p.hidden;
+      b.classList.toggle('active',on);b.setAttribute('aria-expanded',on?'true':'false');
+    });
+  }
+  function openFleet(id,scroll){
+    FLEET.forEach(function(k){var p=$(k);if(p)p.hidden=(k!==id);});
+    syncCards();var p=$(id);revealFix(p);if(scroll)goTo(p);
+  }
+  function toggleFleet(id){
+    var p=$(id);
+    if(p&&!p.hidden){p.hidden=true;syncCards();}else openFleet(id,true);
+  }
+  function setAcc(sec,open){
+    var head=sec.querySelector('[data-acc-head]'),body=sec.querySelector('.acc-body');
+    if(!head||!body)return;
+    body.hidden=!open;head.classList.toggle('is-open',open);
+    head.setAttribute('aria-expanded',open?'true':'false');sec.classList.toggle('acc-open',open);
+    if(open)revealFix(body);
+  }
+  function openAcc(id){var sec=$(id);if(sec){setAcc(sec,true);return sec;}}
+  function openByHash(h,scroll){
+    if(FLEET.indexOf(h)>-1){openFleet(h,scroll);return true;}
+    if(ACC.indexOf(h)>-1){var sec=openAcc(h);if(scroll)goTo(sec);return true;}
+    return false;
+  }
+  document.addEventListener('click',function(e){
+    var bk=e.target.closest&&e.target.closest('[data-book-car]');
+    if(bk){var bs=openAcc('booking');goTo(bs);return;}
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a){var h=a.getAttribute('href').slice(1);
+      if(FLEET.indexOf(h)>-1||ACC.indexOf(h)>-1){e.preventDefault();openByHash(h,true);return;}}
+    var pick=e.target.closest&&e.target.closest('.fleet-pick');
+    if(pick){toggleFleet(pick.getAttribute('data-fleet'));return;}
+    var head=e.target.closest&&e.target.closest('[data-acc-head]');
+    if(head){var sec=head.closest('section');setAcc(sec,!sec.classList.contains('acc-open'));}
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var head=e.target.closest&&e.target.closest('[data-acc-head]');
+    if(head&&e.target===head){e.preventDefault();var sec=head.closest('section');setAcc(sec,!sec.classList.contains('acc-open'));}
+  });
+  function fromHash(){var h=(location.hash||'').slice(1);if(h)openByHash(h,true);}
+  window.addEventListener('hashchange',fromHash);
+  if(location.hash)window.addEventListener('load',fromHash);
 })();
 </script>
 </body>

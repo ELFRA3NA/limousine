@@ -49,6 +49,8 @@
 #pwaInstallBtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f0d77a,#d4af37 55%,#a8821a);color:#000;border:0;border-radius:999px;padding:8px 20px;font:800 15px Cairo,Tajawal,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(212,175,55,.45)}
 #pwaInstallBtn:active{transform:scale(.97)}
 #pwaClose{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);background:none;border:0;color:#d4af37;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
+#pwaHeaderBtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f0d77a,#d4af37 55%,#a8821a);color:#000;border:0;border-radius:999px;padding:8px 12px;font:800 14px Cairo,Tajawal,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(212,175,55,.45);white-space:nowrap}
+#pwaHeaderBtn[hidden]{display:none}
 #pwaModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
 #pwaModal.open{display:flex}
 #pwaModal .pwa-card{background:#0b0b0b;color:#f5f5f5;border:1px solid #d4af37;border-radius:18px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font-family:Cairo,Tajawal,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -163,6 +165,7 @@
                     <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-lang-block="ar" data-studio-text="cta_button_ar">احجز الآن</span><span data-lang-block="en" data-studio-text="cta_button_en" hidden>Book Now</span>
                 </a>
             </span>
+            <button type="button" id="pwaHeaderBtn" aria-label="تثبيت التطبيق"><i class="fa-solid fa-download" aria-hidden="true"></i><span class="hidden sm:inline" data-lang-block="ar">تثبيت التطبيق</span><span class="hidden sm:inline" data-lang-block="en" hidden>Install</span></button>
             <button type="button" class="icon-btn" data-theme-toggle aria-label="تبديل الوضع النهاري">
                 <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
             </button>
@@ -1203,14 +1206,16 @@ document.addEventListener("submit",onSubmit,true);
     e.preventDefault();deferred=e;
     if(!standalone) bar.hidden=false;
   });
-  window.addEventListener('appinstalled',function(){deferred=null;hideBar();});
+  window.addEventListener('appinstalled',function(){deferred=null;hideBar();document.getElementById('pwaHeaderBtn').hidden=true;});
 
   function openModal(t,html){title.textContent=t;body.innerHTML=html;modal.classList.add('open');}
   function closeModal(){modal.classList.remove('open');}
   document.getElementById('pwaModalOk').addEventListener('click',closeModal);
   modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 
-  btn.addEventListener('click',function(){
+  var hb=document.getElementById('pwaHeaderBtn');
+  if(standalone)hb.hidden=true;
+  var doInstall=function(){
     if(deferred){
       deferred.prompt();
       deferred.userChoice.then(function(c){deferred=null;if(c&&c.outcome==='accepted')hideBar();});
@@ -1239,7 +1244,9 @@ document.addEventListener("submit",onSubmit,true);
         '<li>أو من القائمة <b>&#8942;</b> اختر <b>Install</b> / <b>تثبيت</b></li>'+
         '</ol>');
     }
-  });
+  };
+  btn.addEventListener('click',doInstall);
+  hb.addEventListener('click',doInstall);
 })();
 </script>
 </body>

@@ -32,6 +32,31 @@
     <!-- Explain: Shared head content with fonts, Tailwind, and app CSS. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PWA -->
+<link rel="manifest" href="https://elfra3na.github.io/limousine/manifest.json">
+<meta name="theme-color" content="#d4af37">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الفراعنة">
+<link rel="apple-touch-icon" href="https://elfra3na.github.io/limousine/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://elfra3na.github.io/limousine/apple-touch-icon.png">
+<style id="pwaInstallCSS">
+#pwaBar{position:relative;z-index:60;background:linear-gradient(90deg,#000,#1a1508 50%,#000);border-bottom:1px solid #d4af37;color:#f3e3a6;font-family:Cairo,Tajawal,sans-serif}
+#pwaBar[hidden]{display:none}
+#pwaBar .pwa-in{max-width:80rem;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 44px 8px 44px}
+#pwaBar p{margin:0;font-weight:700;font-size:14px}
+#pwaInstallBtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f0d77a,#d4af37 55%,#a8821a);color:#000;border:0;border-radius:999px;padding:8px 20px;font:800 15px Cairo,Tajawal,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(212,175,55,.45)}
+#pwaInstallBtn:active{transform:scale(.97)}
+#pwaClose{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);background:none;border:0;color:#d4af37;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
+#pwaModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
+#pwaModal.open{display:flex}
+#pwaModal .pwa-card{background:#0b0b0b;color:#f5f5f5;border:1px solid #d4af37;border-radius:18px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font-family:Cairo,Tajawal,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#pwaModal h3{color:#d4af37;margin:0 0 12px;font-size:20px;font-weight:800}
+#pwaModal ol{text-align:start;margin:0 0 16px;padding:0 20px;line-height:2;font-size:15px}
+#pwaModal b{color:#d4af37}
+#pwaModal .pwa-ok{background:#d4af37;color:#000;border:0;border-radius:999px;padding:9px 28px;font:800 15px Cairo,Tajawal,sans-serif;cursor:pointer}
+</style>
 
 <link rel="stylesheet" href="https://cdn-cms-s-8-4.f-static.net/manager/ai_app_builder/v3/assets/minimize_css/index.css?t=css_y254_67820277&w=12692592">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -68,6 +93,21 @@
 <style id="dynamicStudioOverrides"></style>
 </head>
 <body class="min-h-screen text-[var(--text-color)]" style="font-family: var(--font-body);">
+<!-- PWA install bar -->
+<div id="pwaBar" hidden>
+  <div class="pwa-in">
+    <p><span data-lang-block="ar">ثبّت تطبيق الفراعنة على جهازك بضغطة واحدة</span><span data-lang-block="en" hidden>Install the ELFRA3NA app on your device</span></p>
+    <button type="button" id="pwaInstallBtn"><i class="fa-solid fa-download" aria-hidden="true"></i> <span data-lang-block="ar">تثبيت التطبيق</span><span data-lang-block="en" hidden>Install App</span></button>
+  </div>
+  <button type="button" id="pwaClose" aria-label="إغلاق">&times;</button>
+</div>
+<div id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+  <div class="pwa-card">
+    <h3 id="pwaModalTitle">تثبيت التطبيق</h3>
+    <div id="pwaModalBody"></div>
+    <button type="button" class="pwa-ok" id="pwaModalOk">تمام</button>
+  </div>
+</div>
     <div class="brand-backdrop" aria-hidden="true"></div>
     <!-- Explain: Site header with promo bar, navigation, language/theme toggles, and mobile menu. -->
 <div class="promo-bar" role="region" data-aria-ar="عرض خاص: نوفّر أي عربية تطلبها" data-aria-en="Special offer: we provide any car you ask for" aria-label="عرض خاص: نوفّر أي عربية تطلبها">
@@ -1130,17 +1170,77 @@ function onSubmit(e){
 document.addEventListener("submit",onSubmit,true);
 })();
 </script>
+<script id="pwaInstallJS">
+(function(){
+  var SW_URL='https://elfra3na.github.io/limousine/sw.js', SCOPE='/limousine/';
+  var bar=document.getElementById('pwaBar'), btn=document.getElementById('pwaInstallBtn'),
+      closeBtn=document.getElementById('pwaClose'), modal=document.getElementById('pwaModal'),
+      body=document.getElementById('pwaModalBody'), title=document.getElementById('pwaModalTitle');
+  var deferred=null;
+  var ua=navigator.userAgent||'';
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=/android/i.test(ua);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register(SW_URL,{scope:SCOPE}).catch(function(e){console.warn('SW:',e);});
+    });
+  }
+
+  function hideBar(){bar.hidden=true;}
+  function showBar(){
+    try{if(sessionStorage.getItem('pwaBarClosed')==='1')return;}catch(e){}
+    bar.hidden=false;
+  }
+  if(!standalone) showBar();
+
+  closeBtn.addEventListener('click',function(){
+    hideBar();try{sessionStorage.setItem('pwaBarClosed','1');}catch(e){}
+  });
+
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(!standalone) bar.hidden=false;
+  });
+  window.addEventListener('appinstalled',function(){deferred=null;hideBar();});
+
+  function openModal(t,html){title.textContent=t;body.innerHTML=html;modal.classList.add('open');}
+  function closeModal(){modal.classList.remove('open');}
+  document.getElementById('pwaModalOk').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+
+  btn.addEventListener('click',function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(c){deferred=null;if(c&&c.outcome==='accepted')hideBar();});
+      return;
+    }
+    if(isIOS){
+      openModal('تثبيت التطبيق على الآيفون',
+        '<ol>'+
+        '<li>افتح الموقع من متصفح <b>Safari</b></li>'+
+        '<li>اضغط على زر <b>المشاركة</b> (المربع والسهم لأعلى) أسفل الشاشة</li>'+
+        '<li>اسحب لتحت واختر <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen)</li>'+
+        '<li>اضغط <b>إضافة</b> (Add) وهتلاقي الأيقونة على شاشتك</li>'+
+        '</ol>');
+    }else if(isAndroid){
+      openModal('تثبيت التطبيق على الأندرويد',
+        '<ol>'+
+        '<li>افتح الموقع من متصفح <b>Chrome</b></li>'+
+        '<li>اضغط على القائمة <b>&#8942;</b> أعلى الشاشة</li>'+
+        '<li>اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b></li>'+
+        '</ol>');
+    }else{
+      openModal('تثبيت التطبيق على الكمبيوتر',
+        '<ol>'+
+        '<li>استخدم متصفح <b>Chrome</b> أو <b>Edge</b></li>'+
+        '<li>اضغط على أيقونة التثبيت في آخر شريط العنوان</li>'+
+        '<li>أو من القائمة <b>&#8942;</b> اختر <b>Install</b> / <b>تثبيت</b></li>'+
+        '</ol>');
+    }
+  });
+})();
+</script>
 </body>
 </html>
-```[cite: 1]
-
----
-
-### خطوات رفع وتشغيل التحديث الآن
-
-* احفظ الكود ده باسم `index.html` على جهازك[cite: 1].
-* ارفعه على مستودع GitHub مع ملف `admin.html` الجديد عشان يحلّوا محل النسخ القديمة.
-* افتح `admin.html` وسجّل دخول بحسابك `mo7akytoo2@gmail.com`، وجرّب غيّر رقم هاتف أو لون أو نص واضغط حفظ[cite: 1].
-* افتح `index.html` واعمل تحديث (`Ctrl + F5`) وتأكد إن التعديل اشتغل تمام على موقعك الأصلي[cite: 1].
-
-قولي أول ما ترفع `index.html` وتجرّب: هل كل حاجة ظاهرة وشغالة معاك تمام ولا في عنصر معين حابب نضيفه لقاعدة التحكم؟

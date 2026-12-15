@@ -76,6 +76,18 @@ section[id]{scroll-margin-top:100px}
 .acc-head:not(.is-open) p:not(.eyebrow){display:none}
 .acc-arrow{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1.5px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform .3s,background .3s,color .3s}
 .acc-head.is-open .acc-arrow{transform:translateY(-50%) rotate(180deg);background:#d4af37;color:#000}
+.fleet-collapsed>article:nth-of-type(n+4){display:none}
+.fleet-more-wrap{display:flex;justify-content:center;margin-top:2rem}
+.fleet-more{display:inline-flex;align-items:center;gap:12px;cursor:pointer;background:transparent;color:var(--text-color);border:1.5px solid #d4af37;border-radius:999px;padding:8px 10px 8px 22px;font:800 16px Cairo,Tajawal,sans-serif;transition:background .25s,box-shadow .25s}
+.fleet-more:hover{background:rgba(212,175,55,.12);box-shadow:0 4px 18px rgba(212,175,55,.3)}
+.fleet-more .fm-arrow{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;background:linear-gradient(135deg,#f0d77a,#d4af37 55%,#a8821a);animation:fmBounce 1.6s ease-in-out infinite}
+.fleet-more .fm-arrow i{transition:transform .3s}
+.fleet-more.is-open .fm-arrow{animation:none}
+.fleet-more.is-open .fm-arrow i{transform:rotate(180deg)}
+.fleet-more .fm-less{display:none}
+.fleet-more.is-open .fm-less{display:inline}
+.fleet-more.is-open .fm-more{display:none}
+@keyframes fmBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 #pwaModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
 #pwaModal.open{display:flex}
 #pwaModal .pwa-card{background:#0b0b0b;color:#f5f5f5;border:1px solid #d4af37;border-radius:18px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font-family:Cairo,Tajawal,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -356,29 +368,16 @@ section[id]{scroll-margin-top:100px}
                 <span class="marquee-item"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-lang-block="ar">خدمة 24/7</span><span data-lang-block="en" hidden>24/7 Service</span></span>
                     </div>
 </section>        <!-- Explain: Fleet section showcasing cars with multilingual descriptions. -->
-<section id="fleetHub" class="section-pad" aria-labelledby="fleetHubTitle">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="max-w-2xl" data-reveal>
-            <p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">الأسطول</span><span data-lang-block="en" hidden>Our Fleet</span></p>
-            <h2 id="fleetHubTitle" class="section-title"><span data-lang-block="ar">اختر <span class="highlight">أسطولك.</span></span><span data-lang-block="en" hidden>Choose <span class="highlight">your fleet.</span></span></h2>
-        </div>
-        <div class="fleet-picks">
-            <button type="button" class="fleet-pick" data-fleet="fleet" aria-expanded="false"><span class="fp-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></span><span class="fp-title"><span data-lang-block="ar">أسطول الليموزين</span><span data-lang-block="en" hidden>Limousine Fleet</span></span><span class="fp-sub"><span data-lang-block="ar">اضغط لعرض السيارات</span><span data-lang-block="en" hidden>Tap to view cars</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
-            <button type="button" class="fleet-pick" data-fleet="rental" aria-expanded="false"><span class="fp-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><span class="fp-title"><span data-lang-block="ar">أسطول سيارات الإيجار</span><span data-lang-block="en" hidden>Rental Cars Fleet</span></span><span class="fp-sub"><span data-lang-block="ar">اضغط لعرض السيارات</span><span data-lang-block="en" hidden>Tap to view cars</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
-            <button type="button" class="fleet-pick" data-fleet="wedding" aria-expanded="false"><span class="fp-icon"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></span><span class="fp-title"><span data-lang-block="ar">أسطول سيارات الزفاف</span><span data-lang-block="en" hidden>Wedding Cars Fleet</span></span><span class="fp-sub"><span data-lang-block="ar">اضغط لعرض السيارات</span><span data-lang-block="en" hidden>Tap to view cars</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
-        </div>
-    </div>
-</section>
-<section id="fleet" hidden class="fleet-panel fleet-band section-pad" aria-labelledby="fleetTitle">
+<section id="fleet" class="fleet-panel fleet-band section-pad" aria-labelledby="fleetTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div class="max-w-2xl">
-                <p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">الأسطول</span><span data-lang-block="en" hidden>Our Fleet</span></p>
+                <p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">أسطول الليموزين</span><span data-lang-block="en" hidden>Limousine Fleet</span></p>
                 <h2 id="fleetTitle" class="section-title"><span data-lang-block="ar">سيارات حديثة <span class="highlight">لكل مناسبة.</span></span><span data-lang-block="en" hidden>Modern cars <span class="highlight">for every occasion.</span></span></h2>
             </div>
             <p class="max-w-md text-lg text-[var(--text-muted)]"><span data-lang-block="ar">أسطولنا يضم سيارات موديلات 2026 و2027 بين الفخمة والتنفيذية والعائلية، جاهزة للنقل داخل القاهرة والإسكندرية وكل المحافظات.</span><span data-lang-block="en" hidden>Our fleet includes 2026 and 2027 models, from luxury and executive to family cars, ready for transfers in Cairo, Alexandria and every governorate.</span></p>
         </div>
-                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div id="fleetGrid" class="fleet-collapsed mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         <article class="car-card group flex h-full flex-col" data-reveal>
                 <div class="relative aspect-[16/9] overflow-hidden sm:aspect-[4/3]">
                                         <img  alt="Mg zs5 2025ام جي موديل 2025" data-alt-ar="Mg zs5 2025ام جي موديل 2025" data-alt-en="Mg zs5 2025ام جي model 2025" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" decoding="async" src="https://files.cdn-files-a.com/uploads/12692592/100_6b135c1b737a6.jpg?ratio=7:5" srcset="https://files.cdn-files-a.com/uploads/12692592/100_6b135c1b737a6.jpg?ratio=7:5 100w, https://files.cdn-files-a.com/uploads/12692592/400_6b135c1b737a6.jpg?ratio=7:5 400w, https://files.cdn-files-a.com/uploads/12692592/800_6b135c1b737a6.jpg?ratio=7:5 800w, https://files.cdn-files-a.com/uploads/12692592/1200_6b135c1b737a6.jpg?ratio=7:5 1200w, https://files.cdn-files-a.com/uploads/12692592/1600_6b135c1b737a6.jpg?ratio=7:5 1600w, https://files.cdn-files-a.com/uploads/12692592/2000_6b135c1b737a6.jpg?ratio=7:5 2000w" loading="lazy" sizes="1px" data-sizes-auto="1">
@@ -526,14 +525,14 @@ section[id]{scroll-margin-top:100px}
                     </div>
                 </div>
             </article>
-                    </div>
+                    </div><div class="fleet-more-wrap"><button type="button" class="fleet-more" data-target="fleetGrid" aria-expanded="false"><span class="fm-label fm-more"><span data-lang-block="ar">عرض باقي السيارات (4)</span><span data-lang-block="en" hidden>Show 4 more cars</span></span><span class="fm-label fm-less"><span data-lang-block="ar">عرض أقل</span><span data-lang-block="en" hidden>Show less</span></span><span class="fm-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></button></div>
             </div>
 </section>        <!-- Explain: Section for displaying available rental cars with details and booking options. -->
-<section id="rental" hidden class="fleet-panel section-pad" aria-labelledby="rentalTitle">
+<section id="rental" class="fleet-panel section-pad" aria-labelledby="rentalTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div class="max-w-2xl">
-                <p class="eyebrow"><i class="fa-solid fa-key" aria-hidden="true"></i> <span data-lang-block="ar">إيجار سيارات</span><span data-lang-block="en" hidden>Car Rental</span></p>
+                <p class="eyebrow"><i class="fa-solid fa-key" aria-hidden="true"></i> <span data-lang-block="ar">أسطول سيارات الإيجار</span><span data-lang-block="en" hidden>Rental Cars Fleet</span></p>
                 <h2 id="rentalTitle" class="section-title"><span data-lang-block="ar">استأجر سيارتك <span class="highlight">ال الفراعنه ليموزين ب السائق وبدون</span></span><span data-lang-block="en" hidden>Rent your car <span class="highlight">ELFRA3NA Limousine with or without a driver.</span></span></h2>
             </div>
             <p class="max-w-md text-lg text-[var(--text-muted)]"><span data-lang-block="ar">عشر سيارات إيجار جاهزة للتسليم، من الاقتصادية إلى العائلية والفخمة، مع تأمين وصيانة.</span><span data-lang-block="en" hidden>Ten rental cars ready for delivery, from economy to family and luxury, with insurance and maintenance.</span></p>
@@ -575,11 +574,11 @@ section[id]{scroll-margin-top:100px}
         <p class="mt-4 text-sm text-[var(--text-muted)]" data-reveal><span data-lang-block="ar">الأسعار لليوم الواحد وتختلف حسب مدة الإيجار والموسم. تواصل معنا لمعرفة السعر النهائي.</span><span data-lang-block="en" hidden>Prices are per day and vary with the rental period and season. Contact us for the final price.</span></p>
     </div>
 </section>        <!-- Explain: Section displaying available wedding cars with booking options. -->
-<section id="wedding" hidden class="fleet-panel section-pad bg-[var(--cream-deep)]" aria-labelledby="weddingTitle">
+<section id="wedding" class="fleet-panel section-pad bg-[var(--cream-deep)]" aria-labelledby="weddingTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div class="max-w-2xl">
-                <p class="eyebrow"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i> <span data-lang-block="ar">سيارات الزفاف</span><span data-lang-block="en" hidden>Wedding Cars</span></p>
+                <p class="eyebrow"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i> <span data-lang-block="ar">أسطول سيارات الزفاف</span><span data-lang-block="en" hidden>Wedding Cars Fleet</span></p>
                 <h2 id="weddingTitle" class="section-title"><span data-lang-block="ar">سيارات زفاف <span class="highlight">لليلة العمر.</span></span><span data-lang-block="en" hidden>Wedding cars <span class="highlight">for the night of a lifetime.</span></span></h2>
             </div>
             <p class="max-w-md text-lg text-[var(--text-muted)]"><span data-lang-block="ar">اختر سيارتك لليلة زفافك مع ديكور الورد والسائق الأنيق والتنسيق الكامل. اضغط «احجز هذه السيارة» لننقلك إلى نموذج الحجز بالأسفل.</span><span data-lang-block="en" hidden>Choose your car for your wedding night with floral decor, an elegant chauffeur and full coordination. Press "Book This Car" to jump to the booking form below.</span></p>
@@ -614,7 +613,59 @@ section[id]{scroll-margin-top:100px}
             <a href="wedding-cars.html" class="btn btn-sun btn-lg"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i> <span data-lang-block="ar">كل سيارات الزفاف</span><span data-lang-block="en" hidden>All Wedding Cars</span></a>
         </div>
     </div>
-</section>        <!-- Explain: Services section detailing offerings in multiple languages. -->
+</section>        <section id="testimonials" class="section-pad bg-[var(--cream-deep)]" aria-labelledby="testimonialsTitle">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="max-w-2xl" data-reveal>
+            <p class="eyebrow"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-lang-block="ar">آراء العملاء</span><span data-lang-block="en" hidden>Testimonials</span></p>
+            <h2 id="testimonialsTitle" class="section-title"><span data-lang-block="ar">تجارب حقيقية <span class="highlight">من عملائنا.</span></span><span data-lang-block="en" hidden>Real experiences <span class="highlight">from our clients.</span></span></h2>
+            <p class="mt-5 text-lg text-[var(--text-muted)]"><span data-lang-block="ar">كل رأي منشور هنا كتبه عميل تعامل معنا فعلًا. شاركنا تجربتك وسننشرها على الموقع بعد مراجعتها.</span><span data-lang-block="en" hidden>Every review published here was written by a client who actually rode with us. Share your experience and we will publish it on the site once reviewed.</span></p>
+        </div>
+                <div id="reviewsList" class="rv-grid"></div>
+                <div id="reviewsEmpty" class="mt-14 rounded-[var(--radius-card)] border-2 border-dashed border-[var(--border-color)] bg-[var(--surface-color)] p-10 text-center" data-reveal>
+            <i class="fa-solid fa-comments text-3xl text-[var(--primary-color)]" aria-hidden="true"></i>
+            <p class="mt-4 text-lg font-bold"><span data-lang-block="ar">لا توجد آراء منشورة حتى الآن.</span><span data-lang-block="en" hidden>There are no published reviews yet.</span></p>
+            <p class="mt-2 text-[var(--text-muted)]"><span data-lang-block="ar">كن أول عميل يشارك تجربته معنا من خلال النموذج بالأسفل.</span><span data-lang-block="en" hidden>Be the first client to share their experience using the form below.</span></p>
+        </div>
+                <div class="mx-auto mt-14 max-w-3xl" data-reveal>
+            <form id="reviewForm" class="form-card grid gap-2">
+                <h3 class="text-2xl font-extrabold"><span data-lang-block="ar">شاركنا تجربتك</span><span data-lang-block="en" hidden>Share your experience</span></h3>
+                <p class="mb-2 text-[var(--text-muted)]"><span data-lang-block="ar">اكتب اسمك وتقييمك ورأيك فقط، وسيظهر على الموقع بعد مراجعته.</span><span data-lang-block="en" hidden>Write only your name, rating and opinion, and it will appear on the site once it is reviewed.</span></p>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend"><span data-lang-block="ar">اسمك</span><span data-lang-block="en" hidden>Your name</span></legend>
+                    <input name="name" type="text" class="input w-full" autocomplete="name" required>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend"><span data-lang-block="ar">رقم الهاتف (اختياري)</span><span data-lang-block="en" hidden>Phone number (optional)</span></legend>
+                    <input name="phone" type="tel" inputmode="tel" class="input w-full" autocomplete="tel" maxlength="20" dir="ltr">
+                    <p class="mt-1 text-xs text-[var(--text-muted)]"><span data-lang-block="ar">للتواصل معك فقط، ولن يظهر على الموقع.</span><span data-lang-block="en" hidden>For contact only, it will not be shown on the site.</span></p>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend"><span data-lang-block="ar">تقييمك بالنجوم</span><span data-lang-block="en" hidden>Your star rating</span></legend>
+                    <div id="reviewStars" class="star-picker" role="radiogroup" data-aria-ar="اختر تقييمك من 5 نجوم" data-aria-en="Choose your rating out of 5 stars" aria-label="اختر تقييمك من 5 نجوم">
+                                                <input type="radio" class="star-radio" id="reviewStar1" name="rating" value="1" data-aria-ar="تقييم 1 من 5" data-aria-en="Rate 1 out of 5" aria-label="تقييم 1 من 5">
+                        <label class="star-opt" for="reviewStar1"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+                                                <input type="radio" class="star-radio" id="reviewStar2" name="rating" value="2" data-aria-ar="تقييم 2 من 5" data-aria-en="Rate 2 out of 5" aria-label="تقييم 2 من 5">
+                        <label class="star-opt" for="reviewStar2"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+                                                <input type="radio" class="star-radio" id="reviewStar3" name="rating" value="3" data-aria-ar="تقييم 3 من 5" data-aria-en="Rate 3 out of 5" aria-label="تقييم 3 من 5">
+                        <label class="star-opt" for="reviewStar3"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+                                                <input type="radio" class="star-radio" id="reviewStar4" name="rating" value="4" data-aria-ar="تقييم 4 من 5" data-aria-en="Rate 4 out of 5" aria-label="تقييم 4 من 5">
+                        <label class="star-opt" for="reviewStar4"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+                                                <input type="radio" class="star-radio" id="reviewStar5" name="rating" value="5" checked data-aria-ar="تقييم 5 من 5" data-aria-en="Rate 5 out of 5" aria-label="تقييم 5 من 5">
+                        <label class="star-opt" for="reviewStar5"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+                                            </div>
+                    <p id="reviewRatingLabel" class="mt-2 text-sm font-semibold text-[var(--secondary-color)]" role="status" aria-live="polite"></p>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend"><span data-lang-block="ar">رأيك</span><span data-lang-block="en" hidden>Your review</span></legend>
+                    <textarea name="message" class="textarea min-h-32 w-full" placeholder="اكتب تفاصيل تجربتك: السيارة، السائق، الالتزام بالمواعيد..." data-ph-ar="اكتب تفاصيل تجربتك: السيارة، السائق، الالتزام بالمواعيد..." data-ph-en="Tell us about your ride: the car, the chauffeur, punctuality..." required></textarea>
+                </fieldset>
+                <button type="submit" class="btn btn-fire btn-lg mt-3 w-full cursor-pointer"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-lang-block="ar">إرسال رأيي</span><span data-lang-block="en" hidden>Submit My Review</span></button>
+                <p id="reviewStatus" class="min-h-[1.5rem] text-sm font-medium" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- Explain: Services section detailing offerings in multiple languages. -->
 <section id="services" class="acc-sec section-pad bg-[var(--cream-deep)]" aria-labelledby="servicesTitle">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="acc-head flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal data-acc-head role="button" tabindex="0" aria-expanded="false">
@@ -916,58 +967,7 @@ section[id]{scroll-margin-top:100px}
         </div>
     </div></div>
 </section>        <!-- Explain: Section displaying customer testimonials and a form to submit new reviews. -->
-<section id="testimonials" class="section-pad bg-[var(--cream-deep)]" aria-labelledby="testimonialsTitle">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="max-w-2xl" data-reveal>
-            <p class="eyebrow"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-lang-block="ar">آراء العملاء</span><span data-lang-block="en" hidden>Testimonials</span></p>
-            <h2 id="testimonialsTitle" class="section-title"><span data-lang-block="ar">تجارب حقيقية <span class="highlight">من عملائنا.</span></span><span data-lang-block="en" hidden>Real experiences <span class="highlight">from our clients.</span></span></h2>
-            <p class="mt-5 text-lg text-[var(--text-muted)]"><span data-lang-block="ar">كل رأي منشور هنا كتبه عميل تعامل معنا فعلًا. شاركنا تجربتك وسننشرها على الموقع بعد مراجعتها.</span><span data-lang-block="en" hidden>Every review published here was written by a client who actually rode with us. Share your experience and we will publish it on the site once reviewed.</span></p>
-        </div>
-                <div id="reviewsList" class="rv-grid"></div>
-                <div id="reviewsEmpty" class="mt-14 rounded-[var(--radius-card)] border-2 border-dashed border-[var(--border-color)] bg-[var(--surface-color)] p-10 text-center" data-reveal>
-            <i class="fa-solid fa-comments text-3xl text-[var(--primary-color)]" aria-hidden="true"></i>
-            <p class="mt-4 text-lg font-bold"><span data-lang-block="ar">لا توجد آراء منشورة حتى الآن.</span><span data-lang-block="en" hidden>There are no published reviews yet.</span></p>
-            <p class="mt-2 text-[var(--text-muted)]"><span data-lang-block="ar">كن أول عميل يشارك تجربته معنا من خلال النموذج بالأسفل.</span><span data-lang-block="en" hidden>Be the first client to share their experience using the form below.</span></p>
-        </div>
-                <div class="mx-auto mt-14 max-w-3xl" data-reveal>
-            <form id="reviewForm" class="form-card grid gap-2">
-                <h3 class="text-2xl font-extrabold"><span data-lang-block="ar">شاركنا تجربتك</span><span data-lang-block="en" hidden>Share your experience</span></h3>
-                <p class="mb-2 text-[var(--text-muted)]"><span data-lang-block="ar">اكتب اسمك وتقييمك ورأيك فقط، وسيظهر على الموقع بعد مراجعته.</span><span data-lang-block="en" hidden>Write only your name, rating and opinion, and it will appear on the site once it is reviewed.</span></p>
-                <fieldset class="fieldset">
-                    <legend class="fieldset-legend"><span data-lang-block="ar">اسمك</span><span data-lang-block="en" hidden>Your name</span></legend>
-                    <input name="name" type="text" class="input w-full" autocomplete="name" required>
-                </fieldset>
-                <fieldset class="fieldset">
-                    <legend class="fieldset-legend"><span data-lang-block="ar">رقم الهاتف (اختياري)</span><span data-lang-block="en" hidden>Phone number (optional)</span></legend>
-                    <input name="phone" type="tel" inputmode="tel" class="input w-full" autocomplete="tel" maxlength="20" dir="ltr">
-                    <p class="mt-1 text-xs text-[var(--text-muted)]"><span data-lang-block="ar">للتواصل معك فقط، ولن يظهر على الموقع.</span><span data-lang-block="en" hidden>For contact only, it will not be shown on the site.</span></p>
-                </fieldset>
-                <fieldset class="fieldset">
-                    <legend class="fieldset-legend"><span data-lang-block="ar">تقييمك بالنجوم</span><span data-lang-block="en" hidden>Your star rating</span></legend>
-                    <div id="reviewStars" class="star-picker" role="radiogroup" data-aria-ar="اختر تقييمك من 5 نجوم" data-aria-en="Choose your rating out of 5 stars" aria-label="اختر تقييمك من 5 نجوم">
-                                                <input type="radio" class="star-radio" id="reviewStar1" name="rating" value="1" data-aria-ar="تقييم 1 من 5" data-aria-en="Rate 1 out of 5" aria-label="تقييم 1 من 5">
-                        <label class="star-opt" for="reviewStar1"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
-                                                <input type="radio" class="star-radio" id="reviewStar2" name="rating" value="2" data-aria-ar="تقييم 2 من 5" data-aria-en="Rate 2 out of 5" aria-label="تقييم 2 من 5">
-                        <label class="star-opt" for="reviewStar2"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
-                                                <input type="radio" class="star-radio" id="reviewStar3" name="rating" value="3" data-aria-ar="تقييم 3 من 5" data-aria-en="Rate 3 out of 5" aria-label="تقييم 3 من 5">
-                        <label class="star-opt" for="reviewStar3"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
-                                                <input type="radio" class="star-radio" id="reviewStar4" name="rating" value="4" data-aria-ar="تقييم 4 من 5" data-aria-en="Rate 4 out of 5" aria-label="تقييم 4 من 5">
-                        <label class="star-opt" for="reviewStar4"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
-                                                <input type="radio" class="star-radio" id="reviewStar5" name="rating" value="5" checked data-aria-ar="تقييم 5 من 5" data-aria-en="Rate 5 out of 5" aria-label="تقييم 5 من 5">
-                        <label class="star-opt" for="reviewStar5"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
-                                            </div>
-                    <p id="reviewRatingLabel" class="mt-2 text-sm font-semibold text-[var(--secondary-color)]" role="status" aria-live="polite"></p>
-                </fieldset>
-                <fieldset class="fieldset">
-                    <legend class="fieldset-legend"><span data-lang-block="ar">رأيك</span><span data-lang-block="en" hidden>Your review</span></legend>
-                    <textarea name="message" class="textarea min-h-32 w-full" placeholder="اكتب تفاصيل تجربتك: السيارة، السائق، الالتزام بالمواعيد..." data-ph-ar="اكتب تفاصيل تجربتك: السيارة، السائق، الالتزام بالمواعيد..." data-ph-en="Tell us about your ride: the car, the chauffeur, punctuality..." required></textarea>
-                </fieldset>
-                <button type="submit" class="btn btn-fire btn-lg mt-3 w-full cursor-pointer"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-lang-block="ar">إرسال رأيي</span><span data-lang-block="en" hidden>Submit My Review</span></button>
-                <p id="reviewStatus" class="min-h-[1.5rem] text-sm font-medium" role="status" aria-live="polite"></p>
-            </form>
-        </div>
-    </div>
-</section>        <!-- Explain: About section with company statistics, service features, and bilingual text. -->
+        <!-- Explain: About section with company statistics, service features, and bilingual text. -->
 <section id="about" class="acc-sec section-pad" aria-labelledby="aboutTitle">
 <div class="mx-auto max-w-7xl px-4 sm:px-6"><div class="acc-head max-w-2xl" data-acc-head role="button" tabindex="0" aria-expanded="false"><p class="eyebrow"><i class="fa-solid fa-car-side" aria-hidden="true"></i> <span data-lang-block="ar">عن الشركة</span><span data-lang-block="en" hidden>About Us</span></p><h2 id="aboutTitle" class="section-title"><span data-lang-block="ar">خمسة عشر سنه من الخبرة، <span class="highlight">ورحلات لا تُنسى.</span></span><span data-lang-block="en" hidden>Fifteen years of expertise, <span class="highlight">and unforgettable rides.</span></span></h2><span class="acc-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></div></div><div class="acc-body" hidden style="margin-top:2.5rem">
     <div class="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
@@ -1387,11 +1387,15 @@ document.addEventListener("submit",onSubmit,true);
   }
   function openAcc(id){var sec=$(id);if(sec){setAcc(sec,true);return sec;}}
   function openByHash(h,scroll){
-    if(FLEET.indexOf(h)>-1){openFleet(h,scroll);return true;}
+    if(FLEET.indexOf(h)>-1){if(scroll)goTo($(h));return true;}
     if(ACC.indexOf(h)>-1){var sec=openAcc(h);if(scroll)goTo(sec);return true;}
     return false;
   }
   document.addEventListener('click',function(e){
+    var more=e.target.closest&&e.target.closest('.fleet-more');
+    if(more){var g=$(more.getAttribute('data-target')),col=g.classList.toggle('fleet-collapsed');
+      more.classList.toggle('is-open',!col);more.setAttribute('aria-expanded',col?'false':'true');
+      if(!col)revealFix(g);return;}
     var bk=e.target.closest&&e.target.closest('[data-book-car]');
     if(bk){var bs=openAcc('booking');goTo(bs);return;}
     var a=e.target.closest&&e.target.closest('a[href^="#"]');

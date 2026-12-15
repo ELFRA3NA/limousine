@@ -101,7 +101,6 @@
     <p><span data-lang-block="ar">ثبّت تطبيق الفراعنة على جهازك بضغطة واحدة</span><span data-lang-block="en" hidden>Install the ELFRA3NA app on your device</span></p>
     <button type="button" id="pwaInstallBtn"><i class="fa-solid fa-download" aria-hidden="true"></i> <span data-lang-block="ar">تثبيت التطبيق</span><span data-lang-block="en" hidden>Install App</span></button>
   </div>
-  <button type="button" id="pwaClose" aria-label="إغلاق">&times;</button>
 </div>
 <div id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
   <div class="pwa-card">
@@ -1177,7 +1176,7 @@ document.addEventListener("submit",onSubmit,true);
 (function(){
   var SW_URL='https://elfra3na.github.io/limousine/sw.js', SCOPE='/limousine/';
   var bar=document.getElementById('pwaBar'), btn=document.getElementById('pwaInstallBtn'),
-      closeBtn=document.getElementById('pwaClose'), modal=document.getElementById('pwaModal'),
+      modal=document.getElementById('pwaModal'),
       body=document.getElementById('pwaModalBody'), title=document.getElementById('pwaModalTitle');
   var deferred=null;
   var ua=navigator.userAgent||'';
@@ -1193,14 +1192,10 @@ document.addEventListener("submit",onSubmit,true);
 
   function hideBar(){bar.hidden=true;}
   function showBar(){
-    try{if(sessionStorage.getItem('pwaBarClosed')==='1')return;}catch(e){}
     bar.hidden=false;
   }
   if(!standalone) showBar();
 
-  closeBtn.addEventListener('click',function(){
-    hideBar();try{sessionStorage.setItem('pwaBarClosed','1');}catch(e){}
-  });
 
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();deferred=e;

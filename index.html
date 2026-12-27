@@ -1343,7 +1343,23 @@ document.addEventListener("submit",onSubmit,true);
       var sp=document.createElement('span');sp.textContent=dt.toLocaleDateString('ar-EG');f.appendChild(sp);
       card.appendChild(f);list.appendChild(card);
     });
+    limit();
     if(empty) empty.hidden=docs.length>0;
+  }
+
+  var showAll=false, more=null;
+  function limit(){
+    var cards=list.querySelectorAll('.rv-card');
+    cards.forEach(function(c,i){c.style.display=(showAll||i<3)?'':'none';});
+    if(!more){
+      var E=document.documentElement.getAttribute('lang')==='en';
+      more=document.createElement('button');more.type='button';more.id='rvMore';more.className='btn btn-glass';
+      more.style.cssText='display:block;margin:24px auto 0';
+      more.innerHTML='<span data-lang-block="ar"'+(E?' hidden':'')+'>عرض المزيد من تعليقات العملاء</span><span data-lang-block="en"'+(E?'':' hidden')+'>Show more customer reviews</span>';
+      more.addEventListener('click',function(){showAll=true;limit();});
+      list.parentNode.insertBefore(more,list.nextSibling);
+    }
+    more.style.display=(!showAll&&cards.length>3)?'block':'none';
   }
   function load(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){say(tx('تعذر تحميل خدمة الآراء. تأكد من الاتصال بالإنترنت.','Could not load the review service. Check your internet connection.'),false);};document.head.appendChild(s);}
 

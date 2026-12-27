@@ -1355,11 +1355,16 @@ document.addEventListener("submit",onSubmit,true);
       var E=document.documentElement.getAttribute('lang')==='en';
       more=document.createElement('button');more.type='button';more.id='rvMore';more.className='btn btn-glass';
       more.style.cssText='display:block;margin:24px auto 0';
-      more.innerHTML='<span data-lang-block="ar"'+(E?' hidden':'')+'>عرض المزيد من تعليقات العملاء</span><span data-lang-block="en"'+(E?'':' hidden')+'>Show more customer reviews</span>';
-      more.addEventListener('click',function(){showAll=true;limit();});
+      more.addEventListener('click',function(){
+        showAll=!showAll;limit();
+        if(!showAll) list.scrollIntoView({behavior:'smooth',block:'start'});
+      });
       list.parentNode.insertBefore(more,list.nextSibling);
     }
-    more.style.display=(!showAll&&cards.length>3)?'block':'none';
+    var E=document.documentElement.getAttribute('lang')==='en';
+    var ar=showAll?'عرض أقل':'عرض المزيد من تعليقات العملاء', en=showAll?'Show less':'Show more customer reviews';
+    more.innerHTML='<span data-lang-block="ar"'+(E?' hidden':'')+'>'+ar+'</span><span data-lang-block="en"'+(E?'':' hidden')+'>'+en+'</span>';
+    more.style.display=cards.length>3?'block':'none';
   }
   function load(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){say(tx('تعذر تحميل خدمة الآراء. تأكد من الاتصال بالإنترنت.','Could not load the review service. Check your internet connection.'),false);};document.head.appendChild(s);}
 
